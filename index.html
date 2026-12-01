@@ -28,7 +28,11 @@
       <a href="#odin">Odin</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="nav-cv" href="assets/CV.pdf" target="_blank" rel="noopener">CV <span>↗</span></a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Toggle visual theme" title="Toggle theme">☼</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="nav-cv" href="assets/CV.pdf" target="_blank" rel="noopener">CV <span>↗</span></a>
+    </div>
   </header>
 
   <main id="home">
@@ -241,6 +245,18 @@
           <div><small>COMPLETED · 15 LESSONS · 1 PROJECT</small><h3>Advanced HTML & CSS</h3><p>Advanced layout, styling, responsive techniques and deeper front-end practice.</p><a href="https://www.theodinproject.com/paths/full-stack-javascript/courses/advanced-html-and-css" target="_blank" rel="noopener">Course ↗</a></div>
         </article>
       </div>
+      <div class="odin-proof reveal">
+        <div class="proof-card proof-video">
+          <div class="proof-icon">▶</div>
+          <div><small>VIDEO PRESENTATION</small><h3>My Odin Project journey</h3><p>Add your project walkthrough video here.</p></div>
+          <a href="#" class="text-button">Watch video ↗</a>
+        </div>
+        <div class="proof-card proof-ppt">
+          <div class="proof-icon">▣</div>
+          <div><small>PRESENTATION</small><h3>Odin Project presentation</h3><p>Add your PPT or PDF presentation here.</p></div>
+          <a href="#" class="text-button">Open presentation ↗</a>
+        </div>
+      </div>
       <div class="odin-resources reveal">
         <div><span>64</span><small>LESSONS COMPLETED</small></div>
         <div><span>15</span><small>PROJECTS COMPLETED</small></div>
@@ -278,6 +294,10 @@
       </div>
     </section>
   </main>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#odin">Odin</a><a href="#contact">Contact</a>
+  </div>
 
   <footer class="footer">
     <div>© <span id="year"></span> Abhijith Sivakumar Rekha</div>
