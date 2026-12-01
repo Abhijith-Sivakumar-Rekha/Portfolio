@@ -986,3 +986,60 @@ body:after{
     animation:none !important;
   }
 }
+
+
+/* =========================================================
+   FINAL CINEMATIC BACKGROUND FIX
+   Put the artwork on the BODY background itself so it is
+   visible behind every transparent section.
+   ========================================================= */
+
+html, body{
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3,14,24,.42) 0%,
+      rgba(3,20,32,.30) 44%,
+      rgba(3,15,25,.68) 100%
+    ),
+    url("assets/whitebeard-bg.png") center center / cover fixed no-repeat !important;
+  background-color:#061b29 !important;
+}
+
+body:before{
+  z-index:-1 !important;
+  background:
+    radial-gradient(circle at 78% 16%,rgba(255,244,197,.10) 0 2%,transparent 14%),
+    radial-gradient(ellipse at 50% 105%,rgba(15,126,151,.22),transparent 55%),
+    linear-gradient(180deg,rgba(6,21,34,.10),rgba(3,20,32,.18)) !important;
+  animation: whitebeardAtmosphere 12s ease-in-out infinite alternate !important;
+}
+
+body:after{
+  z-index:-1 !important;
+  opacity:.22 !important;
+}
+
+@keyframes whitebeardAtmosphere{
+  from{transform:translate3d(-.5%,0,0) scale(1)}
+  to{transform:translate3d(.7%,-.4%,0) scale(1.025)}
+}
+
+/* Let the cinematic artwork show through the page */
+.hero,
+.section,
+.footer{
+  background:transparent !important;
+}
+
+/* Keep content cards readable over the artwork */
+.nav-shell,
+.project-card,
+.featured-project,
+.proof-card,
+.current-build,
+.skill-proof,
+.odin-proof,
+.odin-resources{
+  backdrop-filter:blur(10px) saturate(120%);
+}
