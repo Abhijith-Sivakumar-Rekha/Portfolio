@@ -74,3 +74,83 @@ mobileMenu?.querySelectorAll('a').forEach(link => {
     mobileMenu?.setAttribute('aria-hidden', 'true');
   });
 });
+
+
+/* WHITEBEARD MOTION SYSTEM */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reduceMotion) {
+  // Floating sea-spray / gold particles.
+  const particleCount = window.innerWidth < 700 ? 18 : 34;
+  const particleFrag = document.createDocumentFragment();
+
+  for (let i = 0; i < particleCount; i++) {
+    const p = document.createElement('span');
+    p.className = 'sea-particle';
+    p.style.left = `${Math.random() * 100}vw`;
+    p.style.setProperty('--dur', `${6 + Math.random() * 8}s`);
+    p.style.animationDelay = `-${Math.random() * 12}s`;
+    p.style.opacity = `${0.18 + Math.random() * 0.4}`;
+    particleFrag.appendChild(p);
+  }
+  document.body.appendChild(particleFrag);
+
+  // Rising wave lines create a subtle ocean-current effect.
+  const waves = document.createDocumentFragment();
+  for (let i = 0; i < 3; i++) {
+    const wave = document.createElement('div');
+    wave.className = 'wave-slice';
+    waves.appendChild(wave);
+  }
+  document.body.appendChild(waves);
+
+  // Whitebeard-style "quake" ripple on clicks.
+  document.addEventListener('pointerdown', (event) => {
+    const ring = document.createElement('span');
+    ring.className = 'quake-ring';
+    ring.style.left = `${event.clientX}px`;
+    ring.style.top = `${event.clientY}px`;
+    document.body.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), {once:true});
+  }, {passive:true});
+
+  // Gentle 3D ocean parallax on the hero artwork.
+  const heroVisual = document.querySelector('.hero-visual');
+  if (heroVisual) {
+    heroVisual.addEventListener('pointermove', (event) => {
+      const r = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width - 0.5;
+      const y = (event.clientY - r.top) / r.height - 0.5;
+      heroVisual.style.setProperty('--parallax-x', `${x * 10}px`);
+      heroVisual.style.setProperty('--parallax-y', `${y * 10}px`);
+      heroVisual.style.transform = `translate3d(${x * 10}px,${y * 10}px,0)`;
+    }, {passive:true});
+
+    heroVisual.addEventListener('pointerleave', () => {
+      heroVisual.style.transform = '';
+    });
+  }
+
+  // Scroll velocity gives the progress bar a living "tide" feel.
+  let lastScrollY = window.scrollY;
+  let scrollVelocity = 0;
+  let ticking = false;
+
+  const updateTide = () => {
+    const current = window.scrollY;
+    scrollVelocity = Math.min(20, Math.abs(current - lastScrollY));
+    lastScrollY = current;
+    progress.style.filter = `drop-shadow(0 0 ${8 + scrollVelocity}px rgba(201,162,39,.45))`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateTide);
+      ticking = true;
+    }
+  }, {passive:true});
+}
+
+// Give the theme toggle a Whitebeard/night-sea label.
+themeToggle?.setAttribute('title', 'Switch between Whitebeard day sea and night sea');
