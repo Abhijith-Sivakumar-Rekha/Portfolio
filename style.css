@@ -877,7 +877,7 @@ body:after{
 /* =========================================================
    CINEMATIC WHITEBEARD BACKGROUND — USER SELECTED ART
    Upload the generated artwork as:
-   assets/whitebeard-ocean-bg.png
+   assets/whitebeard-ocean-bg.png.png
    ========================================================= */
 
 body{
@@ -899,7 +899,7 @@ body:before{
       rgba(3,20,32,.34) 42%,
       rgba(3,15,25,.72) 100%
     ),
-    url("assets/whitebeard-ocean-bg.png") center center / cover no-repeat;
+    url("assets/whitebeard-ocean-bg.png.png") center center / cover no-repeat;
   transform:scale(1.04);
   animation:whitebeardPan 24s ease-in-out infinite alternate;
   will-change:transform,background-position;
@@ -1002,7 +1002,7 @@ html, body{
       rgba(3,20,32,.30) 44%,
       rgba(3,15,25,.68) 100%
     ),
-    url("assets/whitebeard-ocean-bg.png") center center / cover fixed no-repeat !important;
+    url("assets/whitebeard-ocean-bg.png.png") center center / cover fixed no-repeat !important;
   background-color:#061b29 !important;
 }
 
