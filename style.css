@@ -643,3 +643,232 @@ body.light-theme .proof-metric h3,body.light-theme .skill-proof b,body.light-the
 body.light-theme .proof-metric p,body.light-theme .skill-proof span,body.light-theme .build-item small,body.light-theme .journey-copy>p:not(.section-label){color:#b9c6cb}
 body.light-theme .skill-proof div{border-color:rgba(255,255,255,.1)}
 body.light-theme .journey-copy h2 em{ -webkit-text-stroke-color:#f7f3e8}
+
+
+/* =========================================================
+   PIRATE WHITEBEARD BACKGROUND — OCEAN / FLAG / QUake
+   Global background treatment; content remains readable.
+   ========================================================= */
+html, body { background:#061b29 !important; }
+
+body{
+  position:relative;
+  color:#fffdf6;
+  background:
+    linear-gradient(180deg,rgba(3,18,29,.92) 0%,rgba(5,35,49,.86) 42%,rgba(7,53,66,.94) 100%) !important;
+}
+
+/* Deep-ocean texture + moonlight */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-10;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 78% 16%,rgba(255,244,197,.20) 0 2%,transparent 14%),
+    radial-gradient(circle at 78% 16%,rgba(255,244,197,.08),transparent 30%),
+    radial-gradient(ellipse at 50% 105%,rgba(15,126,151,.55),transparent 55%),
+    repeating-linear-gradient(165deg,transparent 0 38px,rgba(255,255,255,.025) 39px 40px),
+    linear-gradient(180deg,#061522 0%,#082b3c 48%,#03141f 100%);
+}
+
+/* Large pirate skull watermark */
+body:after{
+  content:"☠";
+  position:fixed;
+  z-index:-8;
+  right:-9vw;
+  top:7vh;
+  font-family:Georgia,serif;
+  font-size:min(54vw,760px);
+  line-height:1;
+  color:rgba(255,253,246,.055);
+  text-shadow:
+    0 0 80px rgba(201,162,39,.10),
+    0 0 160px rgba(12,120,149,.12);
+  transform:rotate(-7deg);
+  pointer-events:none;
+}
+
+/* Ocean layers */
+.hero,
+.section,
+.footer{
+  position:relative;
+  z-index:1;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  left:-15%;
+  right:-15%;
+  bottom:-5%;
+  height:34%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse at 20% 65%,transparent 0 34%,rgba(119,218,229,.13) 35% 36%,transparent 37%),
+    radial-gradient(ellipse at 60% 48%,transparent 0 37%,rgba(255,253,246,.10) 38% 39%,transparent 40%),
+    radial-gradient(ellipse at 88% 65%,transparent 0 31%,rgba(201,162,39,.10) 32% 33%,transparent 34%);
+  background-size:520px 190px,680px 220px,470px 170px;
+  animation:oceanRoll 13s linear infinite;
+}
+
+/* Pirate parchment / ship-detail accents */
+.section:before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  top:80px;
+  right:4%;
+  border:1px solid rgba(201,162,39,.12);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 18px rgba(201,162,39,.025),
+    0 0 0 38px rgba(201,162,39,.018);
+  opacity:.65;
+  pointer-events:none;
+}
+
+.nav-shell,
+.project-card,
+.featured-project,
+.proof-card,
+.cv-panel,
+.current-build,
+.skill-proof,
+.odin-proof,
+.odin-resources{
+  background:rgba(4,24,36,.72) !important;
+  border-color:rgba(255,253,246,.16) !important;
+  box-shadow:0 24px 80px rgba(0,0,0,.24);
+  backdrop-filter:blur(16px) saturate(125%);
+}
+
+.hero h1,
+.section-intro h2,
+.about-copy h2,
+.odin-header h2,
+.cv-main h2,
+.contact-inner h2{
+  color:#fffdf6;
+}
+
+.hero-lead,
+.section-copy,
+.project-info p:not(.project-type),
+.project-body p,
+.about-copy>p:not(.section-label),
+.odin-step p,
+.proof-card p,
+.cv-main p:not(.section-label),
+.journey-copy>p:not(.section-label){
+  color:rgba(255,253,246,.70) !important;
+}
+
+.section-label,
+.kicker,
+.project-type{
+  color:#e0b84c !important;
+}
+
+.outline-word,
+.section-intro h2 em,
+.about-copy h2 em,
+.odin-header h2 em,
+.cv-main h2 em,
+.contact-inner h2 em{
+  -webkit-text-stroke:1px rgba(255,253,246,.68) !important;
+}
+
+.btn-main{
+  background:linear-gradient(100deg,#c9a227,#f0d36a) !important;
+  color:#071b2a !important;
+  box-shadow:0 14px 40px rgba(201,162,39,.24) !important;
+}
+
+.btn-ghost{
+  border-color:rgba(255,253,246,.22) !important;
+  background:rgba(255,253,246,.06) !important;
+  color:#fffdf6 !important;
+}
+
+.logo-box{
+  background:linear-gradient(145deg,#071b2a,#0c7895) !important;
+  color:#f0d36a !important;
+  border:1px solid rgba(201,162,39,.55);
+}
+
+.nav,
+.nav-cv,
+.theme-toggle,
+.menu-toggle{
+  color:#fffdf6 !important;
+}
+
+.nav a:hover,
+.contact-link:hover,
+.resource-links a:hover,
+.text-button:hover{
+  color:#f0d36a !important;
+}
+
+.floating-card{
+  background:rgba(4,24,36,.82) !important;
+  border-color:rgba(201,162,39,.24) !important;
+}
+
+.mini-icon{
+  background:rgba(201,162,39,.14) !important;
+  color:#f0d36a !important;
+}
+
+.skill-pill{
+  background:rgba(4,24,36,.82) !important;
+  color:#fffdf6 !important;
+  border-color:rgba(255,253,246,.18) !important;
+}
+
+.hero-emblem{
+  border-color:#c9a227 !important;
+  box-shadow:
+    0 0 0 12px rgba(201,162,39,.08),
+    0 0 100px rgba(12,120,149,.32),
+    inset 0 0 80px rgba(201,162,39,.10) !important;
+}
+
+/* Whitebeard-style flag mark behind the hero */
+.hero-visual:before{
+  content:"☠";
+  position:absolute;
+  z-index:0;
+  font-size:clamp(15rem,34vw,30rem);
+  font-family:Georgia,serif;
+  color:rgba(255,253,246,.055);
+  transform:rotate(-8deg);
+  text-shadow:0 0 70px rgba(201,162,39,.12);
+  animation:flagDrift 8s ease-in-out infinite;
+}
+
+/* Make the pirate atmosphere visible without hurting readability */
+@keyframes flagDrift{
+  0%,100%{transform:rotate(-8deg) translateY(0)}
+  50%{transform:rotate(-5deg) translateY(-12px)}
+}
+@keyframes seaDrift{
+  0%{background-position:0 0,0 0,0 0}
+  100%{background-position:18px -10px,0 16px,-12px 0}
+}
+
+@media(max-width:700px){
+  body:after{
+    right:-28vw;
+    top:18vh;
+    font-size:82vw;
+  }
+  .hero:before{opacity:.5}
+}
