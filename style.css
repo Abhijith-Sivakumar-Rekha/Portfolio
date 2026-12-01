@@ -872,3 +872,117 @@ body:after{
   }
   .hero:before{opacity:.5}
 }
+
+
+/* =========================================================
+   CINEMATIC WHITEBEARD BACKGROUND — USER SELECTED ART
+   Upload the generated artwork as:
+   assets/whitebeard-bg.png
+   ========================================================= */
+
+body{
+  background:#061b29 !important;
+  overflow-x:hidden;
+}
+
+/* Full-page cinematic artwork */
+body:before{
+  content:"";
+  position:fixed;
+  inset:-4%;
+  z-index:-12;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3,14,24,.52) 0%,
+      rgba(3,20,32,.34) 42%,
+      rgba(3,15,25,.72) 100%
+    ),
+    url("assets/whitebeard-bg.png") center center / cover no-repeat;
+  transform:scale(1.04);
+  animation:whitebeardPan 24s ease-in-out infinite alternate;
+  will-change:transform,background-position;
+}
+
+/* Moving ocean / atmosphere layers over the artwork */
+body:after{
+  content:"";
+  position:fixed;
+  inset:-10%;
+  z-index:-11;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 88%, rgba(12,120,149,.22), transparent 48%),
+    linear-gradient(180deg, transparent 55%, rgba(1,13,22,.34) 100%);
+  opacity:.9;
+  animation:oceanAtmosphere 11s ease-in-out infinite alternate;
+}
+
+.hero{
+  min-height:100svh;
+  isolation:isolate;
+}
+
+/* Soft animated wave highlights at the bottom of the hero */
+.hero::before{
+  content:"";
+  position:absolute;
+  left:-10%;
+  right:-10%;
+  bottom:-5%;
+  height:30%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.45;
+  background:
+    radial-gradient(ellipse at 18% 70%, transparent 0 34%, rgba(119,218,229,.20) 35% 36%, transparent 37%),
+    radial-gradient(ellipse at 58% 48%, transparent 0 36%, rgba(255,253,246,.13) 37% 38%, transparent 39%),
+    radial-gradient(ellipse at 86% 68%, transparent 0 30%, rgba(201,162,39,.14) 31% 32%, transparent 33%);
+  background-size:520px 180px,680px 220px,470px 170px;
+  animation:oceanRoll 12s linear infinite;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.18));
+}
+
+@keyframes whitebeardPan{
+  0%{
+    transform:scale(1.04) translate3d(-1.2%,0,0);
+    background-position:center center;
+  }
+  50%{
+    transform:scale(1.075) translate3d(.7%,-.6%,0);
+    background-position:51% 49%;
+  }
+  100%{
+    transform:scale(1.04) translate3d(1.2%,0,0);
+    background-position:49% 51%;
+  }
+}
+
+@keyframes oceanAtmosphere{
+  0%{transform:translate3d(-1%,0,0) scale(1.02);opacity:.72}
+  100%{transform:translate3d(1%, -1%,0) scale(1.05);opacity:.96}
+}
+
+@media(max-width:700px){
+  body:before{
+    background-position:center top;
+    animation-duration:30s;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  body:before,
+  body:after,
+  .hero::before{
+    animation:none !important;
+  }
+}
