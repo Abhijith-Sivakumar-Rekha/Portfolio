@@ -472,3 +472,56 @@ body.light-theme .mobile-menu a{color:#f7f3e8}
   .sea-particle,.wave-slice,.quake-ring{display:none!important}
   body:before,body:after{animation:none!important}
 }
+
+
+/* ODIN TRAINING LOG MEDIA */
+.odin-header .section-copy{max-width:680px;margin-top:18px}
+.odin-proof{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;margin-top:30px}
+.proof-card{position:relative;overflow:hidden;display:flex;gap:20px;align-items:flex-start;padding:28px!important}
+.proof-media{min-width:0;flex:1}
+.proof-media h3{margin:8px 0 8px;font-size:clamp(1.25rem,2vw,1.7rem)}
+.proof-media p{max-width:560px;margin-bottom:18px}
+.odin-video{
+  display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
+  margin:18px 0;border-radius:16px;
+  background:#071b2a;
+  border:1px solid rgba(201,162,39,.35);
+  box-shadow:0 20px 55px rgba(7,27,42,.22);
+}
+.ppt-preview{
+  min-height:210px;
+  margin:18px 0;
+  padding:28px;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:8px;
+  color:#fffdf6;
+  background:
+    linear-gradient(135deg,rgba(7,27,42,.96),rgba(12,120,149,.8)),
+    repeating-linear-gradient(-12deg,transparent 0 22px,rgba(255,255,255,.035) 23px 24px);
+  border:1px solid rgba(201,162,39,.55);
+  box-shadow:inset 0 0 70px rgba(201,162,39,.08),0 20px 50px rgba(7,27,42,.18);
+  position:relative;
+  overflow:hidden;
+}
+.ppt-preview:before{
+  content:"✦";
+  position:absolute;right:24px;top:15px;
+  font-size:4rem;color:rgba(201,162,39,.55);
+  animation:crestPulse 3s ease-in-out infinite;
+}
+.ppt-preview span{font:800 .7rem/1 var(--mono);letter-spacing:.18em;color:#e0b84c}
+.ppt-preview b{font-size:1.35rem;line-height:1.05;letter-spacing:-.03em}
+.ppt-preview small{color:rgba(255,253,246,.7)}
+.proof-card .text-button{display:inline-flex}
+.odin-proof .proof-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px}
+@media(max-width:900px){
+  .odin-proof{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .proof-card{padding:20px!important;display:block}
+  .proof-card .proof-icon{margin-bottom:14px}
+  .ppt-preview{min-height:180px}
+}
