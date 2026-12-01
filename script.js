@@ -1,4 +1,7 @@
 const progress = document.querySelector('.scroll-progress');
+const themeToggle = document.querySelector('.theme-toggle');
+const menuToggle = document.querySelector('.menu-toggle');
+const mobileMenu = document.querySelector('.mobile-menu');
 const glow = document.querySelector('.cursor-glow');
 
 window.addEventListener('scroll', () => {
@@ -44,3 +47,30 @@ document.querySelectorAll('.tilt').forEach(card => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+
+themeToggle?.addEventListener('click', () => {
+  document.body.classList.toggle('light-theme');
+  const light = document.body.classList.contains('light-theme');
+  localStorage.setItem('portfolio-theme', light ? 'light' : 'dark');
+  themeToggle.textContent = light ? '◐' : '☼';
+});
+
+if (localStorage.getItem('portfolio-theme') === 'light') {
+  document.body.classList.add('light-theme');
+  if (themeToggle) themeToggle.textContent = '◐';
+}
+
+menuToggle?.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open);
+  mobileMenu.setAttribute('aria-hidden', !open);
+});
+
+mobileMenu?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+  });
+});
